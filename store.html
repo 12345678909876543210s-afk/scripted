@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<title>Store — Scripted</title>
+<meta name="description" content="Browse every undetected cheat in the Scripted store. Instant delivery on all keys.">
+<link rel="canonical" href="https://scripted.pages.dev/store.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Scripted">
+<meta property="og:title" content="Store — Scripted">
+<meta property="og:description" content="Browse every undetected cheat in the Scripted store. Instant delivery on all keys.">
+<meta property="og:url" content="https://scripted.pages.dev/store.html">
+<meta property="og:image" content="https://scripted.pages.dev/assets/img/mascot.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07080c">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<div class="aurora"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+<div class="grid-bg"></div>
+<div id="chrome-top"></div>
+
+<main>
+  <section class="block" style="padding-top:56px">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">The Store</p>
+          <h2 class="sec-title">Every cheat. One place.</h2>
+          <p>All titles are live, tested, and undetected. Filter by genre, pick a duration at checkout.</p>
+        </div>
+        <span class="tagpill" style="margin:0"><span class="dot pulse"></span> All systems operational</span>
+      </div>
+
+      <div class="tabs" id="tabs"></div>
+      <div class="games" id="gameGrid"></div>
+    </div>
+  </section>
+</main>
+
+<div id="chrome-bottom"></div>
+
+<script src="assets/js/store-data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const grid = document.getElementById('gameGrid');
+    const tabs = document.getElementById('tabs');
+    const cats = ['All', ...new Set(PRODUCTS.map(p => p.cat))];
+
+    const params = new URLSearchParams(location.search);
+    let active = params.get('cat') || 'All';
+
+    function paint() {
+      tabs.innerHTML = cats.map(c =>
+        `<button class="tab ${c === active ? 'active' : ''}" data-cat="${c}">${c}</button>`
+      ).join('');
+      tabs.querySelectorAll('.tab').forEach(b => b.onclick = () => { active = b.dataset.cat; paint(); });
+
+      const list = active === 'All' ? PRODUCTS : PRODUCTS.filter(p => p.cat === active);
+      grid.innerHTML = list.map(gameCard).join('');
+      grid.querySelectorAll('.game').forEach(el =>
+        el.addEventListener('click', () => location.href = 'product.html?id=' + el.dataset.id)
+      );
+      wireReveal();
+    }
+    paint();
+    window.__repaint = paint;
+  });
+</script>
+</body>
+</html>

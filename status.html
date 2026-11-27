@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<title>Status — Scripted</title>
+<meta name="description" content="Live detection status for every Scripted cheat. Updated around the clock.">
+<link rel="canonical" href="https://scripted.pages.dev/status.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Scripted">
+<meta property="og:title" content="Status — Scripted">
+<meta property="og:description" content="Live detection status for every Scripted cheat. Updated around the clock.">
+<meta property="og:url" content="https://scripted.pages.dev/status.html">
+<meta property="og:image" content="https://scripted.pages.dev/assets/img/mascot.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07080c">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<div class="aurora"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+<div class="grid-bg"></div>
+<div id="chrome-top"></div>
+
+<main>
+  <section class="block" style="padding-top:56px">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Status board</p>
+          <h2 class="sec-title">Live detection status.</h2>
+          <p>Every cheat, checked against current anti-cheat. Updated around the clock — read it before you queue.</p>
+        </div>
+        <span class="tagpill" style="margin:0"><span class="dot pulse"></span> <span id="statusSummary">Checking…</span></span>
+      </div>
+
+      <div class="stats" style="margin-bottom:34px">
+        <div class="stat"><div class="n" id="sOk">—</div><div class="l">Undetected</div></div>
+        <div class="stat"><div class="n" id="sWarn">—</div><div class="l">Updating</div></div>
+        <div class="stat"><div class="n" id="sTotal">—</div><div class="l">Total titles</div></div>
+        <div class="stat"><div class="n" id="sUptime">99.9%</div><div class="l">30-day uptime</div></div>
+      </div>
+
+      <table class="status-table">
+        <thead>
+          <tr><th>Game</th><th>Cheat</th><th>Status</th><th>Last check</th><th>Notes</th></tr>
+        </thead>
+        <tbody id="statusBody"></tbody>
+      </table>
+
+      <p style="color:var(--muted);font-size:13px;margin-top:20px">Status reflects our last test cycle. No cheat is undetected forever — this board tells you where things stand right now.</p>
+    </div>
+  </section>
+</main>
+
+<div id="chrome-bottom"></div>
+
+<script src="assets/js/store-data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const label = { ok: 'Undetected', warn: 'Updating', down: 'Down' };
+    const icon  = { ok: '●', warn: '●', down: '●' };
+
+    const body = document.getElementById('statusBody');
+    body.innerHTML = STATUS.map(s => `
+      <tr>
+        <td><b>${s.game}</b></td>
+        <td>${s.cheat}</td>
+        <td><span class="status-pill ${s.state}"><span style="font-size:9px">${icon[s.state]}</span> ${label[s.state]}</span></td>
+        <td style="color:var(--muted)">${s.updated}</td>
+        <td style="color:var(--muted)">${s.note}</td>
+      </tr>`).join('');
+
+    const ok = STATUS.filter(s => s.state === 'ok').length;
+    const warn = STATUS.filter(s => s.state === 'warn').length;
+    document.getElementById('sOk').textContent = ok;
+    document.getElementById('sWarn').textContent = warn;
+    document.getElementById('sTotal').textContent = STATUS.length;
+    document.getElementById('statusSummary').textContent =
+      warn ? `${ok} operational · ${warn} updating` : 'All systems operational';
+  });
+</script>
+</body>
+</html>

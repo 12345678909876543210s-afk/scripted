@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://scripted.pages.dev/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://scripted.pages.dev/store.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://scripted.pages.dev/status.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://scripted.pages.dev/faq.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://scripted.pages.dev/product.html?id=rust-frost</loc><priority>0.8</priority></url>
+  <url><loc>https://scripted.pages.dev/product.html?id=apex-hydra</loc><priority>0.8</priority></url>
+  <url><loc>https://scripted.pages.dev/product.html?id=siege-inferno</loc><priority>0.8</priority></url>
+  <url><loc>https://scripted.pages.dev/product.html?id=cod-frost</loc><priority>0.8</priority></url>
+  <url><loc>https://scripted.pages.dev/product.html?id=fortnite-arcane</loc><priority>0.8</priority></url>
+  <url><loc>https://scripted.pages.dev/product.html?id=tarkov-hydra</loc><priority>0.8</priority></url>
+  <url><loc>https://scripted.pages.dev/product.html?id=pubg-arcane</loc><priority>0.8</priority></url>
+  <url><loc>https://scripted.pages.dev/product.html?id=valorant-vortex</loc><priority>0.8</priority></url>
+  <url><loc>https://scripted.pages.dev/product.html?id=mw3-ghost</loc><priority>0.8</priority></url>
+  <url><loc>https://scripted.pages.dev/product.html?id=hwid-spoofer</loc><priority>0.8</priority></url>
+</urlset>

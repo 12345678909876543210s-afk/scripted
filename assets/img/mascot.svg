@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <defs>
+    <linearGradient id="body" x1="60" y1="30" x2="140" y2="184" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#252c48"/>
+      <stop offset="0.55" stop-color="#141829"/>
+      <stop offset="1" stop-color="#0a0c16"/>
+    </linearGradient>
+    <linearGradient id="ear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a97ff"/>
+      <stop offset="1" stop-color="#4453d6"/>
+    </linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- ears -->
+  <path d="M40 28 L84 62 L54 94 Z" fill="url(#body)" stroke="#2a3044" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M160 28 L116 62 L146 94 Z" fill="url(#body)" stroke="#2a3044" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M52 44 L76 62 L58 80 Z" fill="url(#ear)" opacity="0.35"/>
+  <path d="M148 44 L124 62 L142 80 Z" fill="url(#ear)" opacity="0.35"/>
+
+  <!-- head -->
+  <path d="M100 40 L60 60 L44 104 L64 156 L100 184 L136 156 L156 104 L140 60 Z"
+        fill="url(#body)" stroke="#2a3044" stroke-width="2.5" stroke-linejoin="round"/>
+
+  <!-- rim light -->
+  <path d="M60 60 L44 104 L64 156" stroke="#6c7cff" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- face plate -->
+  <path d="M100 62 L72 76 L64 108 L84 132 L100 118 L116 132 L136 108 L128 76 Z"
+        fill="#0d101c" opacity="0.55"/>
+
+  <!-- muzzle -->
+  <path d="M100 116 L74 140 L100 174 L126 140 Z" fill="#1a2033" stroke="#2a3044" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M100 148 L90 138 L110 138 Z" fill="#05060a"/>
+  <path d="M100 148 L100 160" stroke="#2a3044" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- eyes -->
+  <g filter="url(#glow)">
+    <path d="M60 96 L86 88 L84 106 L62 110 Z" fill="#9aa6ff"/>
+    <path d="M140 96 L114 88 L116 106 L138 110 Z" fill="#9aa6ff"/>
+  </g>
+  <path d="M64 98 L82 92 L81 103 L66 106 Z" fill="#e6ebff"/>
+  <path d="M136 98 L118 92 L119 103 L134 106 Z" fill="#e6ebff"/>
+
+  <!-- cheek accents -->
+  <path d="M56 118 L74 128" stroke="#6c7cff" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+  <path d="M144 118 L126 128" stroke="#6c7cff" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- fangs -->
+  <path d="M88 150 L94 166 L92 148 Z" fill="#e6ebff" opacity="0.85"/>
+  <path d="M112 150 L106 166 L108 148 Z" fill="#e6ebff" opacity="0.85"/>
+</svg>

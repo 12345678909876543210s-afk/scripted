@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<title>Product — Scripted</title>
+<meta name="description" content="Buy undetected game cheats with instant delivery.">
+<link rel="canonical" href="https://scripted.pages.dev/product.html">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="Scripted">
+<meta property="og:title" content="Product — Scripted">
+<meta property="og:description" content="Buy undetected game cheats with instant delivery.">
+<meta property="og:url" content="https://scripted.pages.dev/product.html">
+<meta property="og:image" content="https://scripted.pages.dev/assets/img/mascot.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07080c">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<div class="aurora"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+<div class="grid-bg"></div>
+<div id="chrome-top"></div>
+
+<main class="wrap">
+  <div class="crumbs" id="crumbs"><a href="index.html">Home</a> / <a href="store.html">Store</a> / <span id="crumbName">Product</span></div>
+
+  <div class="product-layout" id="productLayout">
+    <div class="p-cover" id="pCover">
+      <span class="initials" id="pInitials">--</span>
+    </div>
+    <div class="p-info">
+      <span class="cat" id="pCat">—</span>
+      <h1 id="pName">Loading…</h1>
+      <div class="prating"><span class="star">★</span> <span id="pRating">—</span></div>
+      <p class="pdesc" id="pDesc"></p>
+
+      <div class="durations" id="durations"></div>
+
+      <div class="buy-row">
+        <div class="total">Total <b id="pTotal">$0.00</b></div>
+        <button class="btn btn-primary btn-lg" id="addToCart" style="flex:1">Add to cart</button>
+      </div>
+
+      <div class="p-perks">
+        <div class="perk"><span class="tick">✓</span> Instant key delivery to your account</div>
+        <div class="perk"><span class="tick">✓</span> Undetected — tested against current anti-cheat</div>
+        <div class="perk"><span class="tick">✓</span> Free updates for the full duration</div>
+        <div class="perk"><span class="tick">✓</span> 24/7 support via live chat &amp; Discord</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="block" id="related">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">You might also like</p>
+        <h2 class="sec-title">More from the store.</h2>
+      </div>
+    </div>
+    <div class="games" id="relatedGrid"></div>
+  </section>
+</main>
+
+<div id="chrome-bottom"></div>
+
+<script src="assets/js/store-data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const id = new URLSearchParams(location.search).get('id');
+    const p = PRODUCTS.find(x => x.id === id);
+    if (!p) { location.replace('store.html'); return; }
+
+    document.title = p.name + ' for ' + p.game + ' — Scripted';
+    document.getElementById('crumbName').textContent = p.name;
+    document.getElementById('pCat').textContent = p.cat;
+    document.getElementById('pName').textContent = p.name + ' for ' + p.game;
+    document.getElementById('pRating').textContent = p.rating.toFixed(1) + ' (' + p.reviews + ' reviews)';
+    document.getElementById('pDesc').textContent = p.desc;
+
+    const cover = document.getElementById('pCover');
+    cover.style.background = `linear-gradient(135deg, ${p.g1}, ${p.g2})`;
+    cover.insertAdjacentHTML('afterbegin',
+      `<div class="p-badges">${p.badges.map(b => `<span class="badge ${b}">${BADGE_LABEL[b]}</span>`).join('')}</div>`);
+    document.getElementById('pInitials').textContent = p.game.slice(0, 2).toUpperCase();
+
+    let activeDur = 2;
+    const durs = document.getElementById('durations');
+    function paintDurs() {
+      durs.innerHTML = DURATIONS.map((d, i) => `
+        <button class="dur ${i === activeDur ? 'sel' : ''}" data-i="${i}">
+          ${d.save ? `<span class="save">${d.save} off</span>` : ''}
+          <div class="d">${d.label}</div>
+          <div class="p">${money(p.price * d.mult)}</div>
+        </button>`).join('');
+      durs.querySelectorAll('.dur').forEach(b => b.onclick = () => { activeDur = Number(b.dataset.i); paintDurs(); paintTotal(); });
+      paintTotal();
+    }
+    function paintTotal() {
+      document.getElementById('pTotal').textContent = money(p.price * DURATIONS[activeDur].mult);
+    }
+    paintDurs();
+
+    document.getElementById('addToCart').onclick = () => {
+      addToCart(p, DURATIONS[activeDur]);
+      openDrawer();
+      toast(`<b>${p.name}</b> (${DURATIONS[activeDur].label}) added to cart`);
+    };
+
+    function renderRelated() {
+      const rel = PRODUCTS.filter(x => x.id !== p.id).slice(0, 4);
+      const rg = document.getElementById('relatedGrid');
+      rg.innerHTML = rel.map(gameCard).join('');
+      rg.querySelectorAll('.game').forEach(el =>
+        el.addEventListener('click', () => location.href = 'product.html?id=' + el.dataset.id)
+      );
+      wireReveal();
+    }
+    renderRelated();
+    window.__repaint = () => { paintDurs(); renderRelated(); };
+  });
+</script>
+</body>
+</html>
